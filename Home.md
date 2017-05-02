@@ -1,5 +1,7 @@
 See other pages for some logging output when running the same two processes three times each, tweaking nothing within each process except the implementation of `IArrayFactory`.
 
+In all runs, the original RouterDb file was read from the OS's filesystem in-memory cache.
+
 Processes:
 - Big (partial): bounding box that contains all 48 conterminous US states (and slightly more, of course), but cut off after `HierarchyBuilder<float>.CalculateQueue` because I don't want to sit here forever.
 - Small: just everything in Michigan, USA, plus slightly more in the south because I didn't draw it perfectly when asking for the BBBike extract.  I let this one run to completion.
