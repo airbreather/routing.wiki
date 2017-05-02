@@ -2,9 +2,11 @@ See other pages for some logging output when running the same three processes th
 
 In all runs, all input files were read from the OS's filesystem in-memory cache (yes, including Huge).
 
+"(partial)" on a run means it was cut off as soon as `HierarchyBuilder<float>` logged that it had started calculating the queue, because that's where everything starts taking longer than I have time to sit through right now.
+
 The three processes were instructed to do an edge-based contraction for a serialized RouterDb created in an earlier run based on the following OSM dump:
 - Huge (partial): `planet-170306.osm.pbf`
-- Big (partial): local extract of the same "Huge" source file for a bounding box that contains all 48 conterminous US states (and slightly more, of course), but cut off after `HierarchyBuilder<float>.CalculateQueue` because I don't want to sit here forever.
+- Big (partial): local extract of the same "Huge" source file for a bounding box that contains all 48 conterminous US states (and slightly more, of course).
 - Small: a later extract from BBBike that grabbed just everything in Michigan, USA, plus slightly more in the south because I didn't draw the polygon perfectly.
 
 `IArrayFactory` Implementations:
