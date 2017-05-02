@@ -1,10 +1,11 @@
-See other pages for some logging output when running the same two processes three times each, tweaking nothing within each process except the implementation of `IArrayFactory`.
+See other pages for some logging output when running the same three processes three times each, tweaking nothing within each process except the implementation of `IArrayFactory`.
 
-In all runs, the original RouterDb file was read from the OS's filesystem in-memory cache.
+In all runs, all input files were read from the OS's filesystem in-memory cache (yes, including Huge).
 
-Processes:
-- Big (partial): bounding box that contains all 48 conterminous US states (and slightly more, of course), but cut off after `HierarchyBuilder<float>.CalculateQueue` because I don't want to sit here forever.
-- Small: just everything in Michigan, USA, plus slightly more in the south because I didn't draw it perfectly when asking for the BBBike extract.  I let this one run to completion.
+The three processes were instructed to do an edge-based contraction for a serialized RouterDb created in an earlier run based on the following OSM dump:
+- Huge (partial): `planet-170306.osm.pbf`
+- Big (partial): local extract of the same "Huge" source file for a bounding box that contains all 48 conterminous US states (and slightly more, of course), but cut off after `HierarchyBuilder<float>.CalculateQueue` because I don't want to sit here forever.
+- Small: a later extract from BBBike that grabbed just everything in Michigan, USA, plus slightly more in the south because I didn't draw the polygon perfectly.
 
 `IArrayFactory` Implementations:
 - Default: always returns a `MemoryArray<T>`.
